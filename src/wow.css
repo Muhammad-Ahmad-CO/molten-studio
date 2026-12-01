@@ -1,0 +1,361 @@
+/* ---------------------------------------------------------------------------
+ * Molten Studio — wow layer (additive only)
+ *
+ * Everything here is layered ON TOP of the original template. It never edits
+ * the loader, hero ink, WebGL metaballs, roaming blob or showreel/manifesto
+ * animations: if any rule below ever conflicts with one of those, THIS rule
+ * goes, not the original. Palette is strictly hot yellow (#f6d400) + black.
+ * ------------------------------------------------------------------------- */
+
+/* (e) Liquid-glass hero CTA */
+.mit-wow-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 13, 13, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(0, 0, 0, 0.18);
+  color: #0d0d0d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.mit-wow-cta:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-2px);
+}
+.mit-wow-cta:focus-visible {
+  outline: 2px solid #0d0d0d;
+  outline-offset: 3px;
+}
+
+/* (a) "Scroll to expand" tag on the showreel card */
+.mit-wow-tag {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* (e) Liquid-glass showreel play button + progress ring + bar */
+.mit-wow-play {
+  position: absolute;
+  z-index: 6;
+  right: clamp(16px, 2.4vw, 34px);
+  bottom: clamp(16px, 3vw, 40px);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 28px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.mit-wow-play:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.06);
+}
+.mit-wow-play:focus-visible {
+  outline: 2px solid #f6d400;
+  outline-offset: 3px;
+}
+.mit-wow-play svg.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.mit-wow-play svg.ring .track {
+  stroke: rgba(255, 255, 255, 0.25);
+}
+.mit-wow-play svg.ring .prog {
+  stroke: #f6d400;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+.mit-wow-play .ico {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+}
+.mit-wow-bar {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.mit-wow-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #f6d400;
+}
+
+/* (c) Interactive featured-work accordion (first 5 works, above the grid) */
+.mit-wow-acc {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  height: min(56vh, 430px);
+  min-height: 260px;
+  margin: 0 0 6px;
+}
+.mit-wow-strip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: flex-grow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: #0d0d0d;
+}
+.mit-wow-strip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+.mit-wow-strip:hover,
+.mit-wow-strip.is-open {
+  flex-grow: 3.4;
+}
+.mit-wow-strip:hover img,
+.mit-wow-strip.is-open img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+.mit-wow-strip .lbl {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  color: #0d0d0d;
+  background: #f6d400;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+.mit-wow-strip:hover .lbl,
+.mit-wow-strip.is-open .lbl {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mit-wow-strip .v-lbl {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  color: #f6d400;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+.mit-wow-strip:hover .v-lbl,
+.mit-wow-strip.is-open .v-lbl {
+  opacity: 0;
+}
+@media (max-width: 720px) {
+  .mit-wow-acc {
+    height: 300px;
+  }
+}
+
+/* (d) Manifesto rotating word */
+.mit-wow-rotate {
+  margin: 0.35em 0 0;
+  font-weight: 500;
+  font-size: clamp(26px, 4.4vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.mit-wow-chip {
+  display: inline-block;
+  background: #0d0d0d;
+  color: #f6d400;
+  border-radius: 0.18em;
+  padding: 0.02em 0.22em 0.06em;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.mit-wow-chip.swap {
+  opacity: 0;
+  transform: translateY(0.12em);
+}
+
+/* (f) Amber aurora behind the manifesto ONLY */
+.mit-about {
+  overflow: hidden;
+}
+.mit-wow-aurora {
+  position: absolute;
+  inset: -12% -10%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.38;
+  filter: blur(70px) saturate(1.3);
+  background:
+    radial-gradient(38% 55% at 22% 30%, rgba(255, 159, 28, 0.55), transparent 70%),
+    radial-gradient(42% 60% at 78% 65%, rgba(255, 233, 92, 0.5), transparent 70%),
+    radial-gradient(30% 45% at 55% 20%, rgba(255, 122, 26, 0.4), transparent 70%);
+  animation: mit-wow-aurora-drift 14s ease-in-out infinite alternate;
+}
+.mit-about-body {
+  z-index: 1;
+}
+@keyframes mit-wow-aurora-drift {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+}
+
+/* (b) Motion footer: diagonal marquee above the footer */
+.mit-wow-marquee-wrap {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: #0d0d0d;
+  padding: 10px 0;
+}
+.mit-wow-marquee {
+  display: flex;
+  width: max-content;
+  transform: rotate(-1.6deg) scale(1.02);
+  background: #f6d400;
+  color: #0d0d0d;
+  font-weight: 800;
+  font-size: clamp(15px, 2.2vw, 26px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 10px 0;
+  animation: mit-wow-marquee 22s linear infinite;
+  white-space: nowrap;
+}
+.mit-wow-marquee span {
+  padding: 0 18px;
+}
+@keyframes mit-wow-marquee {
+  from {
+    transform: rotate(-1.6deg) scale(1.02) translateX(0);
+  }
+  to {
+    transform: rotate(-1.6deg) scale(1.02) translateX(-50%);
+  }
+}
+
+/* (b) Footer curtain reveal + parallax: driven by JS via inline style.
+   NOTE: the clip is applied to .mit-foot itself, NEVER to .mit-sign —
+   a clip on .mit-sign would crop the glove, which overflows it. */
+.mit-foot.mit-wow-curtain {
+  will-change: clip-path, transform;
+}
+/* (b) Gradient-masked REACH OUT wipe-in: background-clip:text touches only
+   the letters, never the glove image inside the sign. */
+.mit-sign b.mit-wow-wipe {
+  background-image: linear-gradient(
+    90deg,
+    #f6d400 var(--wipe, 0%),
+    rgba(246, 212, 0, 0.12) var(--wipe, 0%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+/* (b) Magnetic email pill */
+.mit-foot-row a.mit-wow-pill {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1.5px solid #f6d400;
+  border-radius: 999px;
+  transition: background 0.25s ease, color 0.25s ease;
+  will-change: transform;
+}
+.mit-foot-row a.mit-wow-pill:hover {
+  background: #f6d400;
+  color: #0d0d0d;
+}
+
+/* (g) Post-loader scroll-morph thumbnails */
+.mit-wow-morph {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mit-wow-morph img {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mit-wow-aurora,
+  .mit-wow-marquee {
+    animation: none;
+  }
+  .mit-wow-strip,
+  .mit-wow-strip img,
+  .mit-wow-cta,
+  .mit-wow-play {
+    transition: none;
+  }
+}
