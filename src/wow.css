@@ -342,23 +342,7 @@
   color: #0d0d0d;
 }
 
-/* (g) Post-loader scroll-morph thumbnails */
-.mit-wow-morph {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  overflow: hidden;
-}
-.mit-wow-morph img {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  will-change: transform, opacity;
-}
+/* (g) Post-loader scroll-morph REMOVED 2 Dec 2026 on the user's order. */
 
 @media (prefers-reduced-motion: reduce) {
   .mit-wow-aurora,
