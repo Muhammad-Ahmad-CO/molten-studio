@@ -150,9 +150,12 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 10px;
+  /* contain, never cover: the transparent gadget must show WHOLE at every
+     strip width, letterboxed on the strip's own tile colour. No zoom. */
+  object-fit: contain;
   opacity: 0.9;
-  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+  transition: opacity 0.4s ease;
 }
 .mit-wow-strip:hover,
 .mit-wow-strip.is-open {
@@ -160,17 +163,19 @@
 }
 .mit-wow-strip:hover img,
 .mit-wow-strip.is-open img {
-  transform: scale(1.05);
   opacity: 1;
 }
 .mit-wow-strip .lbl {
   position: absolute;
+  z-index: 2;
   left: 14px;
   right: 14px;
   bottom: 12px;
+  box-sizing: border-box;
   color: #0d0d0d;
   background: #f6d400;
   border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
   padding: 8px 10px;
   font-size: 11px;
   font-weight: 700;
@@ -185,13 +190,21 @@
 .mit-wow-strip.is-open .lbl {
   opacity: 1;
   transform: translateY(0);
+  /* fade the caption in only once the strip has mostly expanded, so its
+     text is never clipped mid-transition by the shrinking strip edge */
+  transition-delay: 0.18s;
 }
 .mit-wow-strip .v-lbl {
   position: absolute;
+  z-index: 2;
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
   writing-mode: vertical-rl;
+  /* dark pill so the yellow label stays readable on every tile colour */
+  background: rgba(13, 13, 13, 0.72);
+  border-radius: 999px;
+  padding: 10px 4px;
   color: #f6d400;
   font-size: 10px;
   font-weight: 700;

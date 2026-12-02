@@ -130,7 +130,11 @@ export function initWow() {
     }
   }
 
-  /* (c) Interactive image accordion — first 5 works, above the intact grid */
+  /* (c) Interactive image accordion — first 5 works, above the intact grid.
+     Tile colours MUST stay in the same order as DEFAULT_WORKS in
+     molten-ink-template.tsx (first 5 works); each strip is letterboxed on
+     its own tile colour so the transparent gadget PNG shows whole. */
+  const ACC_TILES = ["#ff4b3a", "#f6d400", "#2b6cff", "#ff7a1a", "#ff8fb2"];
   if (works && grid && !$(".mit-wow-acc")) {
     const cards = Array.from(grid.querySelectorAll<HTMLElement>(".mit-card")).slice(0, 5);
     if (cards.length === 5) {
@@ -143,6 +147,7 @@ export function initWow() {
         const kind = meta?.querySelectorAll("span")?.[1]?.textContent?.trim() ?? "";
         const strip = document.createElement("div");
         strip.className = "mit-wow-strip" + (i === 0 ? " is-open" : "");
+        strip.style.background = ACC_TILES[i % ACC_TILES.length];
         strip.tabIndex = 0;
         strip.setAttribute("role", "button");
         strip.setAttribute("aria-label", title);
