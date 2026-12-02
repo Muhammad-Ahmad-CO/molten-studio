@@ -52,18 +52,18 @@ const TILES = ["#ff4b3a", "#9ff27a", "#ff6a1a", "#c9a7ff", "#4aa3ff", "#ffc2a1",
 const KINDS = ["Interface", "Motion", "Components", "Brand", "Prototype", "Interface", "Motion", "Components", "Brand", "Prototype", "Interface", "Motion"]
 
 const DEFAULT_WORKS: MoltenWork[] = [
-  { image: SITE + "gadget-01.webp", title: "Noor Bank", kind: "Interface", year: "2026", tile: "#ff4b3a" },
-  { image: SITE + "gadget-02.webp", title: "Atlas Coffee Co.", kind: "Brand", year: "2026", tile: "#f6d400" },
-  { image: SITE + "gadget-03.webp", title: "Meridian Hotels", kind: "Identity", year: "2025", tile: "#2b6cff" },
-  { image: SITE + "gadget-04.webp", title: "Pulse Fitness", kind: "Motion", year: "2026", tile: "#ff7a1a" },
-  { image: SITE + "gadget-05.webp", title: "Halcyon Skincare", kind: "E-commerce", year: "2025", tile: "#ff8fb2" },
-  { image: SITE + "gadget-06.webp", title: "Orbit Pay", kind: "Interface", year: "2026", tile: "#7c5cff" },
-  { image: SITE + "gadget-07.webp", title: "Fern & Field", kind: "Brand", year: "2025", tile: "#3fae6a" },
-  { image: SITE + "gadget-08.webp", title: "Vantage Motors", kind: "Motion", year: "2026", tile: "#00b8d4" },
-  { image: SITE + "gadget-09.webp", title: "Lumen Audio", kind: "Interface", year: "2025", tile: "#ffb020" },
-  { image: SITE + "gadget-10.webp", title: "Casa Verde", kind: "Identity", year: "2026", tile: "#e85d75" },
-  { image: SITE + "gadget-11.webp", title: "Northwind Energy", kind: "Motion", year: "2025", tile: "#0ea5e9" },
-  { image: SITE + "gadget-12.webp", title: "Bloom Floral", kind: "E-commerce", year: "2026", tile: "#a78bfa" },
+  { image: SITE + "gadget-01.webp", title: "Pixel Play", kind: "Interface", year: "2026", tile: "#ff4b3a" },
+  { image: SITE + "gadget-02.webp", title: "Retro Wave", kind: "Brand", year: "2026", tile: "#f6d400" },
+  { image: SITE + "gadget-03.webp", title: "Instant Snap", kind: "Identity", year: "2025", tile: "#2b6cff" },
+  { image: SITE + "gadget-04.webp", title: "Halo Light", kind: "Motion", year: "2026", tile: "#ff7a1a" },
+  { image: SITE + "gadget-05.webp", title: "Pixel Pad", kind: "E-commerce", year: "2025", tile: "#ff8fb2" },
+  { image: SITE + "gadget-06.webp", title: "Synth Keys", kind: "Interface", year: "2026", tile: "#7c5cff" },
+  { image: SITE + "gadget-07.webp", title: "Tough Tab", kind: "Brand", year: "2025", tile: "#3fae6a" },
+  { image: SITE + "gadget-08.webp", title: "Pulse Watch", kind: "Motion", year: "2026", tile: "#00b8d4" },
+  { image: SITE + "gadget-09.webp", title: "Field Talk", kind: "Interface", year: "2025", tile: "#ffb020" },
+  { image: SITE + "gadget-10.webp", title: "Boom Box", kind: "Identity", year: "2026", tile: "#e85d75" },
+  { image: SITE + "gadget-11.webp", title: "Retro Cam", kind: "Motion", year: "2025", tile: "#0ea5e9" },
+  { image: SITE + "gadget-12.webp", title: "Pocket Player", kind: "E-commerce", year: "2026", tile: "#a78bfa" },
 ]
 
 const DEFAULT_MANIFESTO = [

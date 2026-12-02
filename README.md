@@ -15,9 +15,9 @@ aurora behind the manifesto and a post-loader thumbnail morph.
 
 - **Studio identity** — Molten Studio: wordmark "Molten" + script "studio",
   tagline "Interfaces, motion and identities for ambitious brands.",
-  12 client projects (Noor Bank, Atlas Coffee Co., Meridian Hotels, Pulse
-  Fitness, Halcyon Skincare, Orbit Pay, Fern & Field, Vantage Motors,
-  Lumen Audio, Casa Verde, Northwind Energy, Bloom Floral) and contact
+  12 client projects (Pixel Play, Retro Wave, Instant Snap, Halo Light,
+  Pixel Pad, Synth Keys, Tough Tab, Pulse Watch, Field Talk, Boom Box,
+  Retro Cam, Pocket Player) and contact
   hello@moltenstudio.co.
 - **Real showreel video** — `public/assets/showreel.mp4` (1920x1080, 12s):
   a Sumi brush-stroke title ("MOLTEN STUDIO / SHOWREEL 2026") followed by
