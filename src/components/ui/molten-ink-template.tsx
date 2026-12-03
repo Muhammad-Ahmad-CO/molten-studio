@@ -361,34 +361,15 @@ const CSS =
   "@media (max-width:720px){.mit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mit-pills{display:none}.mit-manifesto span:first-child i{padding-left:0}}" +
   "@media (max-width:720px) and (orientation:portrait){.mit-head{top:13%}.mit-name{font-size:24vw}.mit-script{font-size:25vw}.mit-mark{flex-wrap:wrap;row-gap:0}.mit-name{line-height:1.22}.mit-script{line-height:1.28}.mit-tag{margin-top:calc(24vw * .12 + 8px)}.mit-gadget{top:69%}}" +
   "@media (prefers-reduced-motion:reduce){.mit-card img{transition:none}}" +
-  // ---- loader-plus (additive overlay on the navy loader; the shader sequence is untouched) ----
+  // ---- loader-plus (quiet overlay on the navy loader; the shader sequence is untouched) ----
+  // 3 Dec 2026 redesign: single static wordmark + counter + thin progress line only.
   ".lp-plus{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}" +
   ".lp-plus *{pointer-events:none}" +
-  ".lp-orbs{position:absolute;inset:0}" +
-  ".lp-orb{position:absolute;border-radius:50%;opacity:.1;animation:lp-morph 7s ease-in-out infinite alternate}" +
-  ".lp-orb1{width:120px;height:120px;left:12%;top:18%;background:#f6d400}" +
-  ".lp-orb2{width:70px;height:70px;right:14%;top:30%;background:#fff;animation-delay:-2.4s;animation-duration:8.5s}" +
-  ".lp-orb3{width:150px;height:150px;left:38%;bottom:12%;background:#f6d400;animation-delay:-4.5s;animation-duration:9.5s}" +
-  "@keyframes lp-morph{0%{border-radius:50%;transform:translate(0,0) rotate(0deg)}50%{border-radius:18% 42% 55% 30%;transform:translate(26px,-18px) rotate(24deg)}100%{border-radius:38% 58% 22% 48%;transform:translate(-18px,22px) rotate(-18deg)}}" +
-  ".lp-word{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-weight:800;font-size:clamp(30px,6.4vw,68px);letter-spacing:.1em;line-height:1;color:#fff;white-space:nowrap;animation:lp-wipe .3s ease-out}" +
-  ".lp-w0{background:#f6d400;color:#0d0d0d;padding:.06em .28em}" +
-  ".lp-w1{color:transparent;-webkit-text-stroke:2px #f6d400;background:transparent;padding:.06em .28em}" +
-  ".lp-w2{font-family:Caveat,'Segoe Script','Brush Script MT',cursive;font-weight:700;letter-spacing:0;text-transform:none;font-size:1.25em;color:#fff;background:transparent;padding:0 .2em}" +
-  ".lp-w3{color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);letter-spacing:.32em;padding:.06em .2em .06em .5em}" +
-  ".lp-wf{color:#fff;background:transparent;padding:.06em .28em}" +
-  "@keyframes lp-wipe{from{clip-path:inset(0 100% 0 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}" +
-  ".lp-cube-stage{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%);perspective:420px}" +
-  ".lp-cube{position:absolute;inset:6px;transform-style:preserve-3d;animation:lp-spin 1.5s linear infinite}" +
-  "@keyframes lp-spin{from{transform:rotateX(-18deg) rotateY(0deg)}to{transform:rotateX(-18deg) rotateY(360deg)}}" +
-  ".lp-face{position:absolute;inset:0;border:1.5px solid #f6d400;background:rgba(246,212,0,.07)}" +
-  ".lp-f1{transform:rotateY(0deg) translateZ(22px)}.lp-f2{transform:rotateY(90deg) translateZ(22px)}.lp-f3{transform:rotateY(180deg) translateZ(22px)}.lp-f4{transform:rotateY(270deg) translateZ(22px)}.lp-f5{transform:rotateX(90deg) translateZ(22px)}.lp-f6{transform:rotateX(-90deg) translateZ(22px)}" +
-  ".lp-orbit{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%) rotate(-90deg)}" +
-  ".lp-orbit-bg{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2}" +
-  ".lp-orbit-fg{fill:none;stroke:#f6d400;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}" +
-  ".lp-flame{position:absolute;inset:0;width:100%;height:100%}" +
-  ".lp-arc{position:absolute;left:-12%;right:-12%;bottom:0;height:0%;background:#f6d400;border-top-left-radius:50% 90px;border-top-right-radius:50% 90px;opacity:0}" +
-  ".lp-count{position:absolute;left:50%;bottom:6.5%;transform:translateX(-50%);text-align:center;color:#fff;font-weight:800;font-size:clamp(20px,2.6vw,30px);letter-spacing:.12em;line-height:1;font-variant-numeric:tabular-nums}" +
-  ".lp-count small{display:block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:.34em;opacity:.55}" +
+  ".lp-word{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-weight:800;font-size:clamp(18px,2.6vw,30px);letter-spacing:.34em;text-indent:.34em;line-height:1;color:rgba(255,255,255,.92);white-space:nowrap}" +
+  ".lp-count{position:absolute;left:50%;bottom:6.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}" +
+  ".lp-bar{width:120px;height:2px;background:rgba(255,255,255,.22);overflow:hidden}" +
+  ".lp-bar i{display:block;height:100%;width:0%;background:#f6d400}" +
+  ".lp-num{font-weight:700;font-size:13px;letter-spacing:.22em;font-variant-numeric:tabular-nums;opacity:.85}" +
   "@media (prefers-reduced-motion:reduce){.lp-plus{display:none}}"
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -427,12 +408,8 @@ export function MoltenInkTemplate({
   // loader-plus overlay refs (additive only; the shader loader is untouched)
   const lpPlusRef = React.useRef(null as HTMLDivElement | null)
   const lpWordRef = React.useRef(null as HTMLDivElement | null)
-  const lpCubeRef = React.useRef(null as HTMLDivElement | null)
-  const lpOrbitRef = React.useRef(null as SVGCircleElement | null)
   const lpCountRef = React.useRef(null as HTMLSpanElement | null)
-  const lpArcRef = React.useRef(null as HTMLDivElement | null)
-  const lpFlameRef = React.useRef(null as HTMLCanvasElement | null)
-  const lpOrbsRef = React.useRef(null as HTMLDivElement | null)
+  const lpBarRef = React.useRef(null as HTMLElement | null)
   const inkRef = React.useRef(null as HTMLCanvasElement | null)
   const nameRef = React.useRef(null as HTMLSpanElement | null)
   const scriptRef = React.useRef(null as HTMLSpanElement | null)
@@ -549,7 +526,6 @@ export function MoltenInkTemplate({
     }
 
     let heroBox = { w: 1, h: 1 }
-    let flameBox = { w: 1, h: 1 }
     let nameBox = { top: 1, h: 1 }
     let worksBox = { w: 1, h: 1 }
     let footBox = { w: 1, h: 1 }
@@ -588,7 +564,6 @@ export function MoltenInkTemplate({
         nameBox = { top: nr.top - hero.getBoundingClientRect().top, h: Math.max(1, nr.height) }
       }
       sizeCanvas(lc, hero)
-      flameBox = sizeCanvas(lpFlameRef.current, hero)
       worksBox = sizeCanvas(worksCanvasRef.current, worksRef.current)
       footBox = sizeCanvas(footCanvasRef.current, footRef.current)
       paintHeroMask()
@@ -663,112 +638,27 @@ export function MoltenInkTemplate({
     let wander = 0
     let swooshU = 0
 
-    // ---- loader-plus: additive overlay, driven by the same clock t as the shader loader ----
-    let lpWordIdx = -1
+    // ---- loader-plus: quiet overlay on the navy loader (3 Dec 2026 redesign) ----
+    // The original shader loader is untouched. The old overlay (wordmark treatment
+    // cycling, spinning 3D cube, morph orbs, flame canvas, arc flood, orbit ring)
+    // was removed — it read as clutter on screen. What remains is a single static
+    // wordmark, a counter and one thin progress line, all fading out before the flood.
     let lpCount = -1
-    let lpFx = 0
-    let lpFy = 0
-    const LP_CIRC = 326.7
-    const updateLoaderPlus = (t: number, tn: number) => {
+    const updateLoaderPlus = (t: number) => {
       if (!lpPlusRef.current) return
-      // counter + progress orbit ring (0-100% across the navy phase up to the flood)
+      // counter 0-100% across the navy phase up to the flood
       const prog = clamp01(t / 2.45)
       const pct = Math.round(prog * 100)
       if (pct !== lpCount) {
         lpCount = pct
         if (lpCountRef.current) lpCountRef.current.textContent = String(pct)
       }
-      if (lpOrbitRef.current) lpOrbitRef.current.style.setProperty("stroke-dashoffset", (LP_CIRC * (1 - prog)).toFixed(1))
-      // wordmark treatments cycle during the navy phase, settling on the plain wordmark at t=1.0
+      if (lpBarRef.current) lpBarRef.current.style.width = (prog * 100).toFixed(1) + "%"
+      // single static wordmark: fades out gently once the dot field takes over
       const w = lpWordRef.current
-      if (w) {
-        const idx = t < 1.0 ? Math.min(3, Math.floor(t / 0.25)) : 4
-        if (idx !== lpWordIdx) {
-          lpWordIdx = idx
-          w.className = "lp-word " + (idx === 4 ? "lp-wf" : "lp-w" + idx)
-          w.style.animation = "none"
-          void w.offsetWidth
-          w.style.animation = ""
-        }
-        w.style.opacity = String(1 - span(t, [1.0, 1.25]))
-      }
-      // 3D cube: grows in with the dot, flattens into the X beat, gone by the field
-      const c = lpCubeRef.current
-      if (c) {
-        const grow = easeOut3(span(t, [0, 0.28]))
-        const flat = easeInOut3(span(t, [0.3, 0.8]))
-        const out = 1 - span(t, [0.6, 0.85])
-        c.style.opacity = (grow * out).toFixed(3)
-        c.style.transform =
-          "translate(-50%,-50%) scale(" +
-          (0.55 + 0.45 * grow).toFixed(3) +
-          ") scaleY(" +
-          (1 - 0.85 * flat).toFixed(3) +
-          ") rotate(" +
-          (flat * 45).toFixed(1) +
-          "deg)"
-      }
-      // morph orbs drift behind everything, fading as the field takes over
-      if (lpOrbsRef.current) lpOrbsRef.current.style.opacity = String(1 - span(t, [1.2, 1.7]))
-      // arc flood: curved-top yellow rise, same colour as the shader flood so the edge reads as one flood
-      const arc = lpArcRef.current
-      if (arc) {
-        const fp = span(t, [1.95, 2.45])
-        arc.style.height = (fp * 150).toFixed(1) + "%"
-        arc.style.opacity = fp > 0 ? "1" : "0"
-      }
-      // flame-to-portal: additive glow that ignites before the flood and burns out into it;
-      // the pointer gently stirs the light (lerped, so it never jumps)
-      const fc = lpFlameRef.current
-      if (fc) {
-        const x = fc.getContext("2d")
-        if (x) {
-          const W = flameBox.w
-          const H = flameBox.h
-          x.setTransform(dpr, 0, 0, dpr, 0, 0)
-          x.clearRect(0, 0, W, H)
-          if (t > 1.6 && t < 2.52) {
-            const hr = hero.getBoundingClientRect()
-            const tx = clamp01((px - hr.left) / Math.max(1, W)) - 0.5
-            const ty = clamp01((py - hr.top) / Math.max(1, H)) - 0.5
-            lpFx += (tx * 56 - lpFx) * 0.07
-            lpFy += (ty * 56 - lpFy) * 0.07
-            const cx = W / 2 + lpFx
-            const cy = H / 2 + lpFy
-            const fp = span(t, [1.95, 2.45])
-            const ignite = span(t, [1.6, 1.85]) * (1 - fp)
-            const flick = 1 + 0.07 * Math.sin(tn * 13) + 0.05 * Math.sin(tn * 29 + 1.3)
-            const R = Math.max(24, (26 + fp * Math.max(W, H) * 0.72) * flick)
-            x.globalCompositeOperation = "lighter"
-            const glow = (gx: number, gy: number, r: number, stops: [number, string][]) => {
-              const g = x.createRadialGradient(gx, gy, 0, gx, gy, r)
-              for (const [o, col] of stops) g.addColorStop(o, col)
-              x.fillStyle = g
-              x.beginPath()
-              x.arc(gx, gy, r, 0, Math.PI * 2)
-              x.fill()
-            }
-            glow(cx, cy, R, [
-              [0, "rgba(255,236,120," + (0.55 * ignite).toFixed(3) + ")"],
-              [0.45, "rgba(246,212,0," + (0.42 * ignite).toFixed(3) + ")"],
-              [1, "rgba(246,140,0,0)"],
-            ])
-            glow(cx, cy, R * 0.5, [
-              [0, "rgba(255,255,255," + (0.75 * ignite).toFixed(3) + ")"],
-              [0.6, "rgba(255,220,90," + (0.4 * ignite).toFixed(3) + ")"],
-              [1, "rgba(255,220,90,0)"],
-            ])
-            for (let j = 0; j < 5; j++) {
-              const a = tn * (0.9 + j * 0.22) + j * 1.9
-              glow(cx + Math.cos(a) * R * 0.55, cy + Math.sin(a * 1.3) * R * 0.4, R * 0.16, [
-                [0, "rgba(255,240,160," + (0.5 * ignite).toFixed(3) + ")"],
-                [1, "rgba(255,200,0,0)"],
-              ])
-            }
-            x.globalCompositeOperation = "source-over"
-          }
-        }
-      }
+      if (w) w.style.opacity = String(1 - span(t, [1.15, 1.6]))
+      // the whole overlay fades out as the yellow flood arrives, so nothing sits on it
+      lpPlusRef.current.style.opacity = String(1 - span(t, [2.0, 2.35]))
     }
 
     const frame = () => {
@@ -786,7 +676,7 @@ export function MoltenInkTemplate({
           g.uniform1f(lg.u("uDpr"), dpr)
           g.uniform1f(lg.u("uT"), t)
           g.drawArrays(g.TRIANGLES, 0, 3)
-          updateLoaderPlus(t, tn)
+          updateLoaderPlus(t)
           loaderEl.style.opacity = String(1 - easeOut3(span(t, T.loaderOut)))
         } else if (loaderEl.style.display !== "none") loaderEl.style.display = "none"
       }
@@ -1001,33 +891,16 @@ export function MoltenInkTemplate({
         <div ref={loaderRef} className="mit-loader" aria-hidden="true">
           <canvas ref={loaderCanvasRef} />
           <div ref={lpPlusRef} className="lp-plus">
-            <div ref={lpOrbsRef} className="lp-orbs">
-              <i className="lp-orb lp-orb1" />
-              <i className="lp-orb lp-orb2" />
-              <i className="lp-orb lp-orb3" />
+            <div ref={lpWordRef} className="lp-word">
+              MOLTEN STUDIO
             </div>
-            <div ref={lpWordRef} className="lp-word lp-w0">
-              MOLTEN
-            </div>
-            <svg className="lp-orbit" viewBox="0 0 120 120" aria-hidden="true">
-              <circle className="lp-orbit-bg" cx="60" cy="60" r="52" />
-              <circle ref={lpOrbitRef} className="lp-orbit-fg" cx="60" cy="60" r="52" />
-            </svg>
-            <div ref={lpCubeRef} className="lp-cube-stage">
-              <div className="lp-cube">
-                <i className="lp-face lp-f1" />
-                <i className="lp-face lp-f2" />
-                <i className="lp-face lp-f3" />
-                <i className="lp-face lp-f4" />
-                <i className="lp-face lp-f5" />
-                <i className="lp-face lp-f6" />
-              </div>
-            </div>
-            <canvas ref={lpFlameRef} className="lp-flame" />
-            <div ref={lpArcRef} className="lp-arc" />
             <div className="lp-count">
-              <span ref={lpCountRef}>0</span>%
-              <small>LOADING</small>
+              <div className="lp-bar">
+                <i ref={lpBarRef} />
+              </div>
+              <span className="lp-num">
+                <span ref={lpCountRef}>0</span>%
+              </span>
             </div>
           </div>
         </div>
